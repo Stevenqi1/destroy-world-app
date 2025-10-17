@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>好想毁灭世界！！！</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="instructions" id="instructions">
+        <h1>好想毁灭世界！！！</h1>
+        <p>点击屏幕开始</p>
+        <p>再次点击停止</p>
+    </div>
+
+    <script>
+        let isRunning = false;
+        let messageCount = 0;
+        const maxMessages = 150;
+        let messageInterval;
+        
+        // 开始创建消息
+        function startMessages() {
+            if (isRunning) return;
+            
+            isRunning = true;
+            document.getElementById('instructions').style.display = 'none';
+            
+            // 向后端发送开始请求
+            fetch('/start')
+                .then(response => response.json())
+                .then(data => console.log('Started:', data));
+            
+            messageInterval = setInterval(createMessage, 150);
+            
+            // 设置最大运行时间（15秒后自动停止）
+            setTimeout(stopMessages, 15000);
+        }
+        
+        // 创建单个消息
+        function createMessage() {
+            if (messageCount >= maxMessages) {
+                stopMessages();
+                return;
+            }
+            
+            const message = document.createElement('div');
+            message.className = 'message';
+            message.textContent = '好想毁灭世界！！！';
+            
+            // 随机位置
+            const x = Math.random() * (window.innerWidth - 250);
+            const y = Math.random() * (window.innerHeight - 60);
+            message.style.left = `${x}px`;
+            message.style.top = `${y}px`;
+            
+            // 随机颜色 - 使用更暗、更符合主题的颜色
+            const colors = [
+                '#8B0000', // 暗红色
+                '#4B0082', // 靛蓝色
+                '#2F4F4F', // 深石板灰
+                '#800000', // 栗色
+                '#483D8B', // 暗板岩蓝
+                '#8B4513'  // 鞍棕色
+            ];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            message.style.backgroundColor = color;
+            message.style.color = '#FFFFFF';
+            
+            // 随机字体大小
+            const fontSize = Math.floor(Math.random() * 10) + 18;
+            message.style.fontSize = `${fontSize}px`;
+            
+            document.body.appendChild(message);
+            messageCount++;
+            
+            // 添加浮动动画
+            const floatX = (Math.random() - 0.5) * 40;
+            const floatY = (Math.random() - 0.5) * 40;
+            message.style.transform = `translate(${floatX}px, ${floatY}px)`;
+            
+            // 6秒后自动移除消息
+            setTimeout(() => {
+                if (message.parentNode) {
+                    message.style.opacity = '0';
+                    message.style.transition = 'opacity 1s';
+                    setTimeout(() => {
+                        if (message.parentNode) {
+                            message.parentNode.removeChild(message);
+                            messageCount--;
+                        }
+                    }, 1000);
+                }
+            }, 6000);
+        }
+        
+        // 停止所有消息
+        function stopMessages() {
+            if (!isRunning) return;
+            
+            isRunning = false;
+            clearInterval(messageInterval);
+            
+            // 向后端发送停止请求
+            fetch('/stop')
+                .then(response => response.json())
+                .then(data => console.log('Stopped:', data));
+            
+            // 移除所有消息
+            const messages = document.querySelectorAll('.message');
+            messages.forEach(msg => {
+                msg.style.opacity = '0';
+                msg.style.transition = 'opacity 0.5s';
+                setTimeout(() => {
+                    if (msg.parentNode) {
+                        msg.parentNode.removeChild(msg);
+                    }
+                }, 500);
+            });
+            
+            messageCount = 0;
+            document.getElementById('instructions').style.display = 'block';
+        }
+        
+        // 点击事件处理
+        document.addEventListener('click', function(e) {
+            if (!isRunning) {
+                startMessages();
+            } else {
+                stopMessages();
+            }
+        });
+        
+        // 触摸事件处理（移动设备）
+        document.addEventListener('touchstart', function(e) {
+            if (!isRunning) {
+                startMessages();
+            } else {
+                stopMessages();
+            }
+        });
+        
+        // 键盘事件 - 按空格键也可以切换
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (!isRunning) {
+                    startMessages();
+                } else {
+                    stopMessages();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #111;
+    font-family: "黑体", "Microsoft YaHei", sans-serif;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    height: 100vh;
+    width: 100vw;
+}
+
+.message {
+    position: absolute;
+    padding: 15px 25px;
+    background-color: #8B0000;
+    color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(139, 0, 0, 0.5);
+    font-weight: bold;
+    white-space: nowrap;
+    animation: pulse 2s infinite alternate;
+    z-index: 1000;
+    border: 1px solid #FF0000;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes pulse {
+    0% { 
+        opacity: 0.8; 
+        transform: scale(0.95);
+        box-shadow: 0 4px 8px rgba(139, 0, 0, 0.5);
+    }
+    100% { 
+        opacity: 1; 
+        transform: scale(1.05);
+        box-shadow: 0 6px 16px rgba(255, 0, 0, 0.7);
+    }
+}
+
+.instructions {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #8B0000;
+    text-align: center;
+    font-size: 24px;
+    z-index: 999;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #8B0000;
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.7);
+    width: 80%;
+    max-width: 500px;
+}
+
+.instructions h1 {
+    margin-top: 0;
+    color: #FF4500;
+    text-shadow: 0 0 10px rgba(255, 69, 0, 0.7);
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.instructions p {
+    margin: 10px 0;
+    font-size: 20px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .instructions {
+        width: 90%;
+        padding: 20px;
+    }
+    
+    .instructions h1 {
+        font-size: 28px;
+    }
+    
+    .instructions p {
+        font-size: 18px;
+    }
+    
+    .message {
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+}
